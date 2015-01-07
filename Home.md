@@ -1,4 +1,8 @@
-Welcome to the php-ext-handlersocketi wiki!
+**Welcome to the php-ext-handlersocketi wiki!**
+
+## Enable HandlerSocket in MariaDB
+
+See [Getting Started with the MariaDB HandlerSocket Plugin](https://mariadb.com/blog/getting-started-mariadb-handlersocket-plugin)
 
 ## Connect
 ```php
