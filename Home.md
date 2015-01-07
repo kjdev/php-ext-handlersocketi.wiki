@@ -6,16 +6,24 @@ Welcome to the php-ext-handlersocketi wiki!
     $fields = ['id', 'username', 'age'];
     $query = $hs->open_index('dbname', 'users', $fields);
 ```
+
 ## Get by primary key
 ```php
     $result = $query->find(5);
     var_dump($result);
 ```
+
+## Find by primary key
+```php
+    $result = $query->find(['<=' => 10], ['limit' => 5, 'offset' => 2]);
+    var_dump($result);
+```
+
 ## Get by index
 ```php
     $options = ['index' => 'username'];
     $query = $hs->open_index('dbname', 'users', $fields, $options);
-    $result = $query->find('ryan', ['limit' => 1, 'offset' => 0]);
+    $result = $query->find('ryan');
     var_dump($result);
 ```
 
