@@ -18,3 +18,14 @@ Welcome to the php-ext-handlersocketi wiki!
     $result = $query->find('ryan', ['limit' => 1, 'offset' => 0]);
     var_dump($result);
 ```
+
+## Multiple operations
+```php
+    $options = ['index' => 'username'];
+    $query = $hs->open_index('dbname', 'users', $fields, $options);
+    $result = $query->multi([
+        ['find', 'ryan'],
+        ['find', 'jane'],
+    ]);
+    var_dump($result);
+```
