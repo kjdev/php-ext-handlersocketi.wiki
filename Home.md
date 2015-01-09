@@ -11,23 +11,54 @@ See [Getting Started with the MariaDB HandlerSocket Plugin](https://mariadb.com/
     $query = $hs->open_index('dbname', 'users', $fields);
 ```
 
-## Get by primary key
+## Select
+
+* Get by primary key
 ```php
     $result = $query->find(5);
     var_dump($result);
 ```
 
-## Find by primary key
+* Find by primary key
 ```php
     $result = $query->find(['<=' => 10], ['limit' => 5, 'offset' => 2]);
     var_dump($result);
 ```
 
-## Get by index
+* Get by index
 ```php
     $options = ['index' => 'username'];
     $query = $hs->open_index('dbname', 'users', $fields, $options);
     $result = $query->find('ryan');
+    var_dump($result);
+```
+
+## Modify
+
+* Insert
+```php
+    $query = $hs->open_index('dbname', 'users', $fields);
+    $result = $query->insert([
+        'id' => 2, 
+        'username' => 'jane',
+        'age' => 20,
+    ]);
+    var_dump($result);
+```
+
+* Delete/Remove
+```php
+    $options = ['index' => 'username'];
+    $query = $hs->open_index('dbname', 'users', $fields, $options);
+    $result = $query->remove('ryan');
+    var_dump($result);
+```
+
+* Update
+```php
+    $options = ['index' => 'username'];
+    $query = $hs->open_index('dbname', 'users', $fields, $options);
+    $result = $query->update('jane', [2, 'jane', 18]);
     var_dump($result);
 ```
 
